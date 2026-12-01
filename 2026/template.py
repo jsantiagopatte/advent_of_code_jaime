@@ -2,8 +2,8 @@ import os
 import lib
 
 if __name__ == "__main__":
-    folder_name = "example_files"
-    file_name = "practice.txt"
+    folder_name = "2026\\example_files"
+    file_name = "day1_ex.txt"
     current_dir = os.getcwd()
 
     # Import file
