@@ -4,10 +4,9 @@ from lib import map_grid
 import numpy as np
 
 def get_square(map, top_left, radius, drop):
-
     i_start = top_left[0]
     j_start = top_left[1]
-    top_right = [i_start - drop, j_start + radius]
+    top_right = [i_start + drop, j_start + radius]
     bot_right = [top_right[0] + radius, top_right[1] - drop]
     bot_left = [bot_right[0] - drop, bot_right[1] - radius]
     square_coords = [top_left, top_right, bot_right, bot_left]
@@ -65,9 +64,10 @@ def part2(data):
     width_forest = len(forest_map.grid[0])
     depth_forest = len(forest_map.grid)
     for i, row in enumerate(forest_map.grid):
+        print(f'Row {i} of {depth_forest}')
         for j, col in enumerate(row): # Outer loop to traverse top corners
             for radius in range(1, width_forest+1): # Inner loop that checks all roations with top corner as center
-                for drop in range(1, width_forest+1):
+                for drop in range(0, width_forest+1):
                     square = get_square(forest_map, [i,j], radius, drop)
                     if check_square(square):
                         squares_total += 1
@@ -76,8 +76,8 @@ def part2(data):
 
 
 if __name__ == "__main__":
-    folder_name = "2026\\example_files"
-    file_name = "day3_ex.txt"
+    folder_name = "2026/input_files"
+    file_name = "day3.txt"
     current_dir = os.getcwd()
 
     # Import file
